@@ -10,7 +10,7 @@ priv() { if [[ $(id -u) == 0 ]]; then "$@"; else sudo -- "$@"; fi; }
 docker_cmd() { priv docker "$@"; }
 clab() { priv env "SP_LAB_NAME=$SP_LAB_NAME" "SP_MGMT_NET=$SP_MGMT_NET" "SP_MGMT_SUBNET=$SP_MGMT_SUBNET" "SP_CEOS_IMAGE=$SP_CEOS_IMAGE" "SP_HOST_IMAGE=$SP_HOST_IMAGE" containerlab "$@"; }
 settings() {
-  SP_LAB_NAME=${SP_LAB_NAME:-sp-routing}; SP_MGMT_NET=${SP_MGMT_NET:-sp-routing-mgmt}; SP_MGMT_SUBNET=${SP_MGMT_SUBNET:-172.30.30.0/24}; SP_CEOS_IMAGE=${SP_CEOS_IMAGE:-ceos:4.33.11.2M}; SP_HOST_IMAGE=${SP_HOST_IMAGE:-sp-training-host:local}
+  SP_LAB_NAME=${SP_LAB_NAME:-sp-routing}; SP_MGMT_NET=${SP_MGMT_NET:-sp-routing-mgmt}; SP_MGMT_SUBNET=${SP_MGMT_SUBNET:-172.30.30.0/24}; SP_CEOS_IMAGE=${SP_CEOS_IMAGE:-arista/ceos:latest}; SP_HOST_IMAGE=${SP_HOST_IMAGE:-sp-training-host:local}
   [[ $SP_LAB_NAME =~ ^[a-zA-Z0-9][a-zA-Z0-9_-]*$ ]] || fail 'Invalid SP_LAB_NAME'
   [[ $SP_MGMT_NET =~ ^[a-zA-Z0-9][a-zA-Z0-9_.-]*$ ]] || fail 'Invalid SP_MGMT_NET'
   [[ $SP_MGMT_SUBNET =~ ^[0-9.]+/[0-9]+$ ]] || fail 'Invalid SP_MGMT_SUBNET'

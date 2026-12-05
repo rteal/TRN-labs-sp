@@ -5,7 +5,7 @@ mgmt:
 topology:
   kinds:
     arista_ceos:
-      image: ${SP_CEOS_IMAGE:=ceos:4.33.11.2M}
+      image: ${SP_CEOS_IMAGE:=arista/ceos:latest}
   nodes:
     PE1:
       kind: arista_ceos

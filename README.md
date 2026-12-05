@@ -14,13 +14,13 @@ This is a configuration-ready **candidate** package, not a tested EOS deployment
 - `assessments/`: five daily quizzes, final assessment and separate answer key.
 
 ## Image and host requirements
-Use a dedicated Linux host/VM for each student or team. Containerlab with Docker, root privileges and a licensed local cEOS image are required. Default tag is `ceos:4.33.11.2M` (an image tag previously used in your labs, not a guarantee of feature compatibility); replace it with the actual approved image. Fourteen cEOS instances plus six Linux instances can be resource intensive: begin with 16–24 vCPU and 64 GB RAM as a planning estimate; observe boot and steady-state utilization and adjust. vEOS or supported physical hardware may be required for advanced data planes. The bundle does not redistribute EOS. Management subnet 172.30.30.0/24 is configurable and must not overlap an existing Docker network. Do not expose management services publicly; isolate lab VMs. Console access uses script wrappers and no shared lab password is embedded.
+Use a dedicated Linux host/VM for each student or team. Containerlab with Docker, root privileges and a licensed local cEOS image are required. Default tag is `arista/ceos:latest` (local image tag; not a guarantee of feature compatibility). Preload the approved cEOS image under this tag before deployment. Fourteen cEOS instances plus six Linux instances can be resource intensive: begin with 16–24 vCPU and 64 GB RAM as a planning estimate; observe boot and steady-state utilization and adjust. vEOS or supported physical hardware may be required for advanced data planes. The bundle does not redistribute EOS. Management subnet 172.30.30.0/24 is configurable and must not overlap an existing Docker network. Do not expose management services publicly; isolate lab VMs. Console access uses script wrappers and no shared lab password is embedded.
 
 ## Deploy (VXLAN training workflow)
 Use the Arista Labs Coder invitation link and supplied password. Open a terminal in the browser VS Code workspace (normally `/sandbox`, or the assigned package root). The instructor must preinstall the approved cEOS image, Containerlab, Docker and sudo access; build or load the Linux host image before class:
 ```bash
 sudo docker build -t sp-training-host:local tools
-export SP_CEOS_IMAGE=ceos:4.33.11.2M
+# Default cEOS image: arista/ceos:latest
 bash scripts/deploy.sh 1 start
 bash scripts/status.sh
 bash scripts/cli.sh PE1
