@@ -1,0 +1,177 @@
+name: ${SP_LAB_NAME:=sp-routing}
+mgmt:
+  network: ${SP_MGMT_NET:=sp-routing-mgmt}
+  ipv4-subnet: ${SP_MGMT_SUBNET:=172.30.30.0/24}
+topology:
+  kinds:
+    arista_ceos:
+      image: ${SP_CEOS_IMAGE:=ceos:4.33.11.2M}
+  nodes:
+    PE1:
+      kind: arista_ceos
+      startup-config: checkpoints/day3-start/PE1.cfg
+    PE2:
+      kind: arista_ceos
+      startup-config: checkpoints/day3-start/PE2.cfg
+    PE3:
+      kind: arista_ceos
+      startup-config: checkpoints/day3-start/PE3.cfg
+    P1:
+      kind: arista_ceos
+      startup-config: checkpoints/day3-start/P1.cfg
+    P2:
+      kind: arista_ceos
+      startup-config: checkpoints/day3-start/P2.cfg
+    P3:
+      kind: arista_ceos
+      startup-config: checkpoints/day3-start/P3.cfg
+    P4:
+      kind: arista_ceos
+      startup-config: checkpoints/day3-start/P4.cfg
+    RR1:
+      kind: arista_ceos
+      startup-config: checkpoints/day3-start/RR1.cfg
+    CE-A1:
+      kind: arista_ceos
+      startup-config: checkpoints/day3-start/CE-A1.cfg
+    CE-B1:
+      kind: arista_ceos
+      startup-config: checkpoints/day3-start/CE-B1.cfg
+    CE-A2:
+      kind: arista_ceos
+      startup-config: checkpoints/day3-start/CE-A2.cfg
+    CE-B2:
+      kind: arista_ceos
+      startup-config: checkpoints/day3-start/CE-B2.cfg
+    CE-A3:
+      kind: arista_ceos
+      startup-config: checkpoints/day3-start/CE-A3.cfg
+    CE-B3:
+      kind: arista_ceos
+      startup-config: checkpoints/day3-start/CE-B3.cfg
+    HOST1:
+      kind: linux
+      image: ${SP_HOST_IMAGE:=sp-training-host:local}
+      binds:
+      - ../tools:/tools:ro
+      exec:
+      - ip link set eth1 up
+      - ip addr replace 192.168.11.10/24 dev eth1
+      - ip route replace 192.168.0.0/16 via 192.168.11.1
+      - ip route replace 232.0.0.0/8 dev eth1
+    HOST2:
+      kind: linux
+      image: ${SP_HOST_IMAGE:=sp-training-host:local}
+      binds:
+      - ../tools:/tools:ro
+      exec:
+      - ip link set eth1 up
+      - ip addr replace 192.168.12.10/24 dev eth1
+      - ip route replace 192.168.0.0/16 via 192.168.12.1
+      - ip route replace 232.0.0.0/8 dev eth1
+    HOST3:
+      kind: linux
+      image: ${SP_HOST_IMAGE:=sp-training-host:local}
+      binds:
+      - ../tools:/tools:ro
+      exec:
+      - ip link set eth1 up
+      - ip addr replace 192.168.13.10/24 dev eth1
+      - ip route replace 192.168.0.0/16 via 192.168.13.1
+      - ip route replace 232.0.0.0/8 dev eth1
+    FS-SRC:
+      kind: linux
+      image: ${SP_HOST_IMAGE:=sp-training-host:local}
+      binds:
+      - ../tools:/tools:ro
+      exec:
+      - ip link set eth1 up
+      - ip addr replace 198.51.100.20/31 dev eth1
+      - ip route replace 198.51.100.10/32 via 198.51.100.21
+    FS-DST:
+      kind: linux
+      image: ${SP_HOST_IMAGE:=sp-training-host:local}
+      binds:
+      - ../tools:/tools:ro
+      exec:
+      - ip link set eth1 up
+      - ip addr replace 198.51.100.10/30 dev eth1
+      - ip route replace 198.51.100.20/32 via 198.51.100.9
+    CTRL1:
+      kind: linux
+      image: ${SP_HOST_IMAGE:=sp-training-host:local}
+      binds:
+      - ../tools:/tools:ro
+      exec:
+      - ip link set eth1 up
+      - ip addr replace 10.0.100.2/30 dev eth1
+  links:
+  - endpoints:
+    - PE1:eth1
+    - P1:eth1
+  - endpoints:
+    - PE1:eth2
+    - P3:eth1
+  - endpoints:
+    - P1:eth2
+    - P2:eth1
+  - endpoints:
+    - P3:eth2
+    - P4:eth1
+  - endpoints:
+    - P1:eth3
+    - P3:eth3
+  - endpoints:
+    - P2:eth2
+    - P4:eth2
+  - endpoints:
+    - P2:eth3
+    - PE2:eth1
+  - endpoints:
+    - P4:eth3
+    - PE2:eth2
+  - endpoints:
+    - P2:eth4
+    - PE3:eth1
+  - endpoints:
+    - P4:eth4
+    - PE3:eth2
+  - endpoints:
+    - P1:eth4
+    - RR1:eth1
+  - endpoints:
+    - PE1:eth3
+    - CE-A1:eth1
+  - endpoints:
+    - PE1:eth4
+    - CE-B1:eth1
+  - endpoints:
+    - CE-A1:eth2
+    - HOST1:eth1
+  - endpoints:
+    - PE2:eth3
+    - CE-A2:eth1
+  - endpoints:
+    - PE2:eth4
+    - CE-B2:eth1
+  - endpoints:
+    - CE-A2:eth2
+    - HOST2:eth1
+  - endpoints:
+    - PE3:eth3
+    - CE-A3:eth1
+  - endpoints:
+    - PE3:eth4
+    - CE-B3:eth1
+  - endpoints:
+    - CE-A3:eth2
+    - HOST3:eth1
+  - endpoints:
+    - PE1:eth5
+    - CTRL1:eth1
+  - endpoints:
+    - PE1:eth6
+    - FS-SRC:eth1
+  - endpoints:
+    - PE1:eth7
+    - FS-DST:eth1

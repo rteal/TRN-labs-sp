@@ -1,0 +1,6 @@
+! REVIEW ONLY: validate every command and tunnel support on selected EOS platform.
+router bgp 65000
+   address-family mvpn-ipv4
+      neighbor 10.255.0.1 activate
+      neighbor 10.255.0.2 activate
+      neighbor 10.255.0.3 activate

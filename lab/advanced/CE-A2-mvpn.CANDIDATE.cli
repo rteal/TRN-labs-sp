@@ -1,0 +1,12 @@
+! REVIEW ONLY
+router multicast
+   ipv4
+      routing
+!
+interface Ethernet1
+   pim ipv4 sparse-mode
+!
+interface Ethernet2
+   pim ipv4 sparse-mode
+   ip igmp version 3
+!

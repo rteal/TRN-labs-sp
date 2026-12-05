@@ -1,0 +1,4 @@
+configure terminal
+interface Ethernet6
+   flow-spec ipv4 ipv6
+end

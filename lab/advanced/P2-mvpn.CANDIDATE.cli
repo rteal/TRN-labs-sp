@@ -1,0 +1,23 @@
+! REVIEW ONLY: validate every command and tunnel support on selected EOS platform.
+mpls rsvp
+   no shutdown
+   p2mp
+!
+router traffic-engineering
+   router-id ipv4 10.255.0.12
+!
+router isis 100
+   traffic-engineering
+!
+interface Ethernet1
+   traffic-engineering
+!
+interface Ethernet2
+   traffic-engineering
+!
+interface Ethernet3
+   traffic-engineering
+!
+interface Ethernet4
+   traffic-engineering
+!

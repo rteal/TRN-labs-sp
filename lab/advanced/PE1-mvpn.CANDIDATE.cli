@@ -1,0 +1,32 @@
+! REVIEW ONLY: validate every command and tunnel support on selected EOS platform.
+mpls rsvp
+   no shutdown
+   p2mp
+!
+router traffic-engineering
+   router-id ipv4 10.255.0.1
+!
+router isis 100
+   traffic-engineering
+!
+interface Ethernet1
+   traffic-engineering
+!
+interface Ethernet2
+   traffic-engineering
+!
+router multicast
+   vrf A
+      ipv4
+         routing
+!
+interface Ethernet3
+   pim ipv4 sparse-mode
+!
+router bgp 65000
+   address-family mvpn-ipv4
+      neighbor 10.255.0.21 activate
+      neighbor default encapsulation mpls protocol rsvp p2mp
+   vrf A
+      mvpn-ipv4
+         pmsi-tunnel protocol rsvp p2mp

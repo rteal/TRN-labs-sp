@@ -1,0 +1,96 @@
+--- day3-start/PE1.cfg
++++ day3-complete/PE1.cfg
+@@ -38,11 +38,43 @@
+       router-id 10.255.0.1
+       no shutdown
+ !
++vrf instance A
++ip routing vrf A
+ interface Ethernet3
+    no switchport
+-   shutdown
++   vrf A
++   ip address 172.16.1.0/31
++   no shutdown
+ !
++vrf instance B
++ip routing vrf B
+ interface Ethernet4
+    no switchport
+-   shutdown
++   vrf B
++   ip address 172.16.1.0/31
++   no shutdown
+ !
++router bgp 65000
++   router-id 10.255.0.1
++   no bgp default ipv4-unicast
++   neighbor 10.255.0.21 remote-as 65000
++   neighbor 10.255.0.21 update-source Loopback0
++   neighbor 10.255.0.21 send-community extended
++   address-family vpn-ipv4
++      neighbor 10.255.0.21 activate
++      neighbor default encapsulation mpls next-hop-self source-interface Loopback0
++   vrf A
++      rd 65000:101
++      route-target import vpn-ipv4 65000:10
++      route-target export vpn-ipv4 65000:10
++      neighbor 172.16.1.1 remote-as 65101
++      address-family ipv4
++         neighbor 172.16.1.1 activate
++   vrf B
++      rd 65000:102
++      route-target import vpn-ipv4 65000:20
++      route-target export vpn-ipv4 65000:20
++      neighbor 172.16.1.1 remote-as 65201
++      address-family ipv4
++         neighbor 172.16.1.1 activate
++!
+--- day3-start/PE2.cfg
++++ day3-complete/PE2.cfg
+@@ -38,11 +38,43 @@
+       router-id 10.255.0.2
+       no shutdown
+ !
++vrf instance A
++ip routing vrf A
+ interface Ethernet3
+    no switchport
+-   shutdown
++   vrf A
++   ip address 172.16.2.0/31
++   no shutdown
+ !
++vrf instance B
++ip routing vrf B
+ interface Ethernet4
+    no switchport
+-   shutdown
++   vrf B
++   ip address 172.16.2.0/31
++   no shutdown
+ !
++router bgp 65000
++   router-id 10.255.0.2
++   no bgp default ipv4-unicast
++   neighbor 10.255.0.21 remote-as 65000
++   neighbor 10.255.0.21 update-source Loopback0
++   neighbor 10.255.0.21 send-community extended
++   address-family vpn-ipv4
++      neighbor 10.255.0.21 activate
++      neighbor default encapsulation mpls next-hop-self source-interface Loopback0
++   vrf A
++      rd 65000:201
++      route-target import vpn-ipv4 65000:10
++      route-target export vpn-ipv4 65000:10
++      neighbor 172.16.2.1 remote-as 65102
++      address-family ipv4
++         neighbor 172.16.2.1 activate
++   vrf B
++      rd 65000:202
++      route-target import vpn-ipv4 65000:20
++      route-target export vpn-ipv4 65000:20
++      neighbor 172.16.2.1 remote-as 65202
++      address-family ipv4
++         neighbor 172.16.2.1 activate
++!

@@ -1,0 +1,55 @@
+--- day4-start/P1.cfg
++++ day4-complete/P1.cfg
+@@ -25,6 +25,7 @@
+    isis circuit-type level-2
+    isis network point-to-point
+    isis metric 10
++   isis fast-reroute ti-lfa mode link-protection level-2
+ !
+ interface Ethernet3
+    no switchport
+--- day4-start/PE1.cfg
++++ day4-complete/PE1.cfg
+@@ -29,6 +29,8 @@
+ mpls ip
+ !
+ mpls label range isis-sr 16000 8000
++!
++mpls label range srlb 965536 65536
+ !
+ router isis 100
+    net 49.0001.0000.0000.0001.00
+@@ -78,3 +80,10 @@
+       address-family ipv4
+          neighbor 172.16.1.1 activate
+ !
++router traffic-engineering
++   segment-routing
++      policy endpoint 10.255.0.2 color 100
++         binding-sid 1000100
++         path-group preference 100
++            segment-list label-stack 16013 16014 16002
++!
+--- day4-start/PE2.cfg
++++ day4-complete/PE2.cfg
+@@ -54,6 +54,12 @@
+    ip address 172.16.2.0/31
+    no shutdown
+ !
++ip prefix-list TE-A seq 10 permit 192.168.2.1/32
++route-map TE-A permit 10
++   match ip address prefix-list TE-A
++   set extcommunity color 100 additive
++route-map TE-A permit 20
++!
+ router bgp 65000
+    router-id 10.255.0.2
+    no bgp default ipv4-unicast
+@@ -68,6 +74,7 @@
+       route-target import vpn-ipv4 65000:10
+       route-target export vpn-ipv4 65000:10
+       neighbor 172.16.2.1 remote-as 65102
++      neighbor 172.16.2.1 route-map TE-A in
+       address-family ipv4
+          neighbor 172.16.2.1 activate
+    vrf B

@@ -1,0 +1,43 @@
+PASS day1-complete.clab.yml: 20 nodes, 23 unique links, 14 configs
+PASS day1-start.clab.yml: 20 nodes, 23 unique links, 14 configs
+PASS day2-coexist.clab.yml: 20 nodes, 23 unique links, 14 configs
+PASS day2-complete.clab.yml: 20 nodes, 23 unique links, 14 configs
+PASS day2-start.clab.yml: 20 nodes, 23 unique links, 14 configs
+PASS day3-complete.clab.yml: 20 nodes, 23 unique links, 14 configs
+PASS day3-start.clab.yml: 20 nodes, 23 unique links, 14 configs
+PASS day4-complete.clab.yml: 20 nodes, 23 unique links, 14 configs
+PASS day4-start.clab.yml: 20 nodes, 23 unique links, 14 configs
+PASS day5-complete.clab.yml: 20 nodes, 23 unique links, 14 configs
+PASS day5-mvpn-candidate.clab.yml: 20 nodes, 23 unique links, 14 configs
+PASS day5-start.clab.yml: 20 nodes, 23 unique links, 14 configs
+PASS demo-ldp-vpn.clab.yml: 20 nodes, 23 unique links, 14 configs
+PASS 01_ldp_signaling.pcap: 2 frame(s), valid PCAP records
+PASS 01_mpls_ldp_forwarding.pcap: 3 frame(s), valid PCAP records
+PASS 02_isis_sr_lsp.pcap: 1 frame(s), valid PCAP records
+PASS 02_sr_forwarding.pcap: 3 frame(s), valid PCAP records
+PASS 03_vpn_label_stack.pcap: 3 frame(s), valid PCAP records
+PASS 03_vpnv4_update.pcap: 8 frame(s), valid PCAP records
+PASS 04_srte_stack.pcap: 4 frame(s), valid PCAP records
+PASS 04_tilfa_repair_stack.pcap: 3 frame(s), valid PCAP records
+PASS 05a_flowspec_update_withdraw.pcap: 9 frame(s), valid PCAP records
+PASS 05a_udp_match_control.pcap: 2 frame(s), valid PCAP records
+PASS 05b_multicast_data.pcap: 1 frame(s), valid PCAP records
+PASS 05b_mvpn_type1.pcap: 8 frame(s), valid PCAP records
+PASS 05b_mvpn_type7.pcap: 8 frame(s), valid PCAP records
+PASS 182 referenced EOS configurations; Python AST and shell syntax; FlowSpec message framing and fixed NLRI; 55 PCAP records.
+NOT TESTED: Containerlab deploy, EOS CLI parsing and feature support, controller interoperability, forwarding, and Wireshark dissection.
+PASS cli.sh PE1 (expected failure)
+PASS deploy.sh 1 start 
+PASS deploy.sh 2 start (expected failure)
+PASS cli.sh pe1 show isis neighbors 
+PASS host.sh host1 ping -c 1 192.168.11.1 
+PASS host.sh PE1 (expected failure)
+PASS validate.sh 1 
+PASS validate.sh 2 (expected failure)
+PASS status.sh 
+PASS reset.sh 5 mvpn --yes (expected failure)
+PASS reset.sh 2 start --yes 
+PASS destroy.sh (expected failure)
+PASS destroy.sh --yes 
+PASS state persistence, expected end-state evidence, safe stage validation, noninteractive confirmation, case-insensitive node access
+NOTE: mocked Docker and Containerlab calls only; not live deployment.
